@@ -12,17 +12,15 @@ ENV VITE_API_URL=$VITE_API_URL \
     VITE_APP_URL=$VITE_APP_URL \
     VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID
 
-COPY package.json package-lock.json* ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
-COPY index.html tsconfig.json vite.config.ts ./
-COPY src ./src
-
+COPY . .
 RUN npm run build
 
 FROM nginx:1.27-alpine
-COPY infra/docker/nginx.frontend.conf /etc/nginx/conf.d/default.conf
+COPY nginx.frontend.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
+
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
-

@@ -58,7 +58,9 @@
 
 6. **Run Frontend Dev Server**:
    ```powershell
+   Push-Location frontend
    npm install
    npm run dev
+   Pop-Location
    ```
    Access Vite frontend at `http://localhost:3000`.

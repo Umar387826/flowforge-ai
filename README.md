@@ -291,11 +291,11 @@ flowforge/
 ├── docs/                 # Project documentation
 ├── infra/                # Infrastructure configuration
 ├── scripts/              # Setup and development scripts
-├── src/                  # React frontend
+├── frontend/             # React frontend
 ├── docker-compose.yml
-├── package.json
+├── frontend/package.json
 ├── README.md
-└── vite.config.ts
+└── frontend/vite.config.ts
 ```
 
 ---
@@ -385,13 +385,17 @@ docker exec flowforge_backend python manage.py test apps.workflows.tests apps.in
 Run frontend production build:
 
 ```powershell
+Push-Location frontend
 npm run build
+Pop-Location
 ```
 
 Run frontend tests where configured:
 
 ```powershell
-npm run test
+Push-Location frontend
+npx vitest run
+Pop-Location
 ```
 
 The selected backend test suites have passed 29 tests in the current local verification.
@@ -462,3 +466,4 @@ The project is designed around modular development, tenant isolation, asynchrono
 **Background Processing:** Celery + Redis  
 **Real-Time:** Django Channels + WebSockets  
 **Infrastructure:** Docker Compose + Nginx
+

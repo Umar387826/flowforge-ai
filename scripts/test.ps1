@@ -1,9 +1,15 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 Write-Host "=== Running Frontend TypeScript, Vitest & Build ===" -ForegroundColor Cyan
-npm run lint
-npx vitest run
-npm run build
+Push-Location (Join-Path $PSScriptRoot '..\frontend')
+try {
+    npm run lint
+    if ($LASTEXITCODE -ne 0) { throw 'Frontend lint failed.' }
+    npx vitest run
+    if ($LASTEXITCODE -ne 0) { throw 'Frontend tests failed.' }
+    npm run build
+    if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed.' }
+} finally { Pop-Location }
 
 Write-Host "=== Running Backend Django Checks & Pytest Suite ===" -ForegroundColor Cyan
 docker compose up -d postgres redis
@@ -24,3 +30,4 @@ if (Test-Path ".venv/Scripts/python.exe") {
     pytest
 }
 Pop-Location
+

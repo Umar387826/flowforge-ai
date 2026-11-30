@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 Write-Host "=== FlowForge AI Setup ===" -ForegroundColor Cyan
 
@@ -15,8 +15,8 @@ if (-not (Test-Path "backend/.venv")) {
 pip install --upgrade pip
 pip install -r backend/requirements.txt
 
-npm install
-
+Push-Location (Join-Path $PSScriptRoot '..\frontend')
+try { npm install } finally { Pop-Location }
 Write-Host "Starting PostgreSQL and Redis via Docker Compose..." -ForegroundColor Cyan
 docker compose up -d postgres redis
 
@@ -44,3 +44,4 @@ python manage.py seed_pakistan_demo
 Pop-Location
 
 Write-Host "Setup complete. Run .\scripts\dev-up.ps1 to start all services." -ForegroundColor Green
+

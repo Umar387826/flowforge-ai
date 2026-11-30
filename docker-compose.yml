@@ -1,4 +1,4 @@
-services:
+﻿services:
   postgres:
     image: pgvector/pgvector:pg16
     container_name: flowforge_postgres
@@ -125,8 +125,8 @@ services:
 
   frontend:
     build:
-      context: .
-      dockerfile: infra/docker/Dockerfile.frontend
+      context: ./frontend
+      dockerfile: Dockerfile
       args:
         VITE_API_URL: ${VITE_API_URL:-/api/v1}
         VITE_WS_URL: ${VITE_WS_URL:-/ws}
@@ -152,4 +152,5 @@ volumes:
     external: true
     name: flowai_media_volume
   static_volume:
+
 

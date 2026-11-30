@@ -3,15 +3,17 @@
 ## Test Suites
 
 ### 1. Frontend Tests (Vitest + React Testing Library + TypeScript)
-- `src/__tests__/apiClient.test.ts`: JWT injection, `X-Organization-ID` header, 401 refresh rotation, error envelope parsing.
-- `src/__tests__/authForms.test.tsx`: Login/Register validation, protected route redirects.
-- `src/__tests__/dashboardComponents.test.tsx`: All 14 dashboard sections navigation, `AgentsSection` integration.
+- `frontend/src/__tests__/apiClient.test.ts`: JWT injection, `X-Organization-ID` header, 401 refresh rotation, error envelope parsing.
+- `frontend/src/__tests__/authForms.test.tsx`: Login/Register validation, protected route redirects.
+- `frontend/src/__tests__/dashboardComponents.test.tsx`: All 14 dashboard sections navigation, `AgentsSection` integration.
 
 Run locally:
 ```powershell
+Push-Location frontend
 npm run lint
 npx vitest run
 npm run build
+Pop-Location
 ```
 
 ### 2. Backend & Security Tests (`backend/tests/` via Pytest)
